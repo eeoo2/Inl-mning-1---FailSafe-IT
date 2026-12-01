@@ -23,7 +23,7 @@ GO
 -- SKAPA TABELLER
 CREATE TABLE [Kunder] (
   [KundID] INT IDENTITY (1,1), 
-  [KundOrgNr] VARCHAR(30),
+  [KundOrgNr] VARCHAR(30) UNIQUE,
   [Företagsnamn] NVARCHAR(40),
   [Epost] NVARCHAR(50),
   [TelefonNr] VARCHAR(20),
@@ -32,7 +32,7 @@ CREATE TABLE [Kunder] (
 
 CREATE TABLE [Konsulter] (
   [KonsultID] INT IDENTITY (1,1), 
-  [PersonNr] VARCHAR(15),
+  [PersonNr] VARCHAR(15) UNIQUE,
   [Namn] NVARCHAR(40),
   [TimPris] DECIMAL(10,2),
   [Yrkesroll] NVARCHAR(30),
