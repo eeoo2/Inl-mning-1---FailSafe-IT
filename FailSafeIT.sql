@@ -36,7 +36,9 @@ CREATE TABLE [Konsulter] (
   [Namn] NVARCHAR(40),
   [TimPris] DECIMAL(10,2),
   [Yrkesroll] NVARCHAR(30),
-  PRIMARY KEY ([KonsultID])
+  PRIMARY KEY ([KonsultID]),
+  CONSTRAINT [CK_Konsulter_TimPris]
+    CHECK ([TimPris] > 0 )
 );
 
 CREATE TABLE [Uppdrag] (
@@ -52,7 +54,9 @@ CREATE TABLE [Uppdrag] (
       REFERENCES [Kunder]([KundID]),
   CONSTRAINT [FK_Uppdrag_KonsultID]
     FOREIGN KEY ([KonsultID])
-      REFERENCES [Konsulter]([KonsultID])
+      REFERENCES [Konsulter]([KonsultID]),
+  CONSTRAINT [CK_Uppdrag_Datum]
+    CHECK ([Slutdatum] >= [Startdatum])
 );
 
 -- 3. POPULERA DATA
