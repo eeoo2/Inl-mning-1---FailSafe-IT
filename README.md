@@ -32,5 +32,4 @@ Dessutom ges applikationens databaskonto minsta möjliga behörighet (least priv
 
 2. Ops: Prestanda
 
-Jag skapar ett unikt non-clustered index på kolumnen KundOrgNr, som fungerar som ett sorterat register (B-träd) och låter databasen hitta rätt kund direkt istället för att söka igenom alla rader.
-Ett clustered index är inte möjligt här eftersom tabellen redan har ett på primärnyckeln KundID.
+Jag skapar ett unikt non-clustered index på kolumnen KundOrgNr, som fungerar som ett sorterat register (B-träd). Utan index blir det en Table Scan, alltså att databasen får gå igenom alla rader en och en tills den hittar rätt kund. Med indexet blir det istället en Index Seek, där databasen hoppar direkt till rätt rad. Det går mycket snabbare, särskilt när tabellen växer. Ett clustered index är inte möjligt här eftersom tabellen redan har ett på primärnyckeln KundID.
